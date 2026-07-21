@@ -1,4 +1,15 @@
-<?php include 'php-include/header.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8Silog Tuburan</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="assets/js/site-shell.js" defer></script>
+</head>
+<body>
+<div data-site-header></div>
 
 <!-- ====== HERO SECTION ====== -->
 <section class="hero" style="background-image: url('images/banner.jpg');">
@@ -37,67 +48,42 @@
     </div>
 </section>
 
-<!-- ====== UPCOMING EVENTS & PROMOS ====== -->
+<!-- ====== CURRENT & UPCOMING EVENTS & PROMOS ====== -->
 <section class="events-promos">
     <div class="container">
         <div class="section-header">
-            <h2>Upcoming Events & Promos</h2>
+            <h2>Current & Upcoming Promos</h2>
             <p>Check out our latest offers and special occasions at 8Silog!</p>
         </div>
         
         <div class="events-grid">
-            <?php
-            // Sample events & promos data — replace with database later
-            $events = [
-                [
-                    'title' => 'Father\'s Day Dinner Special',
-                    'date' => 'June 21, 2026',
-                    'description' => 'Celebrate Father\'s Day with us and get a FREE iced tea for Dad with every 3 Silog meal orders. Because every hero deserves a refreshing treat.',
-                    'image' => 'fathersday.jpg',
-                    'type' => 'promo'
-                ],
-                [
-                    'title' => 'FREE DELIVERY within Poblacion, Tuburan!',
-                    'date' => 'July 21, 2026',
-                    'description' => 'Craving your favorite silog? We\'ll bring it straight to your doorstep. Fresh, hot and hassle-free.',
-                    'image' => 'freedelivery.jpg',
-                    'type' => 'promo'
-                ],
-                [
-                    'title' => 'Happy Fiesta TUBURANONS!',
-                    'date' => 'June 13, 2026',
-                    'description' => 'Fiesta Mode: ON — OPEN 24 HOURS throughout the Tuburan Fiesta!',
-                    'image' => 'fiesta.jpg',
-                    'type' => 'event'
-                ],
-                [
-                    'title' => 'Summer Silog Special',
-                    'date' => 'July 30, 2026',
-                    'description' => 'Enjoy our special summer menu with refreshing drinks and new silog combinations!',
-                    'image' => 'summer.jpg',
-                    'type' => 'promo'
-                ]
-            ];
+            <article class="event-card">
+                <div class="event-image">
+                    <img src="images/freedelivery.jpg" alt="Free delivery promotion within Poblacion, Tuburan">
+                    <span class="event-badge badge-promo">Promo</span>
+                    <span class="event-date-badge">Jul 21</span>
+                </div>
+                <div class="event-content">
+                    <h3>FREE DELIVERY within Poblacion, Tuburan!</h3>
+                    <p class="event-date">July 21, 2026</p>
+                    <p class="event-desc">Craving your favorite silog? We’ll bring it straight to your doorstep—fresh, hot, and hassle-free.</p>
+                    <a href="menu.html" class="btn-small">Order Now</a>
+                </div>
+            </article>
 
-            foreach($events as $event) {
-                $badgeClass = $event['type'] === 'promo' ? 'badge-promo' : 'badge-event';
-                $badgeText = $event['type'] === 'promo' ? 'PROMO' : 'EVENT';
-                
-                echo "<div class='event-card'>";
-                echo "  <div class='event-image'>";
-                echo "      <img src='images/" . $event['image'] . "' alt='" . $event['title'] . "'>";
-                echo "      <span class='event-badge $badgeClass'>$badgeText</span>";
-                echo "      <span class='event-date-badge'>" . date('M d', strtotime($event['date'])) . "</span>";
-                echo "  </div>";
-                echo "  <div class='event-content'>";
-                echo "      <h3>" . $event['title'] . "</h3>";
-                echo "      <p class='event-date'>" . $event['date'] . "</p>";
-                echo "      <p class='event-desc'>" . $event['description'] . "</p>";
-                echo "      <a href='booking.html' class='btn-small'>Learn More</a>";
-                echo "  </div>";
-                echo "</div>";
-            }
-            ?>
+            <article class="event-card">
+                <div class="event-image">
+                    <img src="images/menu.jpg" alt="8Silog summer meal selection">
+                    <span class="event-badge badge-promo">Upcoming</span>
+                    <span class="event-date-badge">Jul 30</span>
+                </div>
+                <div class="event-content">
+                    <h3>Summer Silog Special</h3>
+                    <p class="event-date">July 30, 2026</p>
+                    <p class="event-desc">Enjoy our special summer menu with refreshing drinks and delicious silog combinations.</p>
+                    <a href="menu.html" class="btn-small">View Menu</a>
+                </div>
+            </article>
         </div>
     </div>
 </section>
@@ -127,4 +113,6 @@
     </div>
 </section>
 
-<?php include 'php-include/footer.php'; ?>
+<div data-site-footer></div>
+</body>
+</html>

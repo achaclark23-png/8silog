@@ -78,6 +78,92 @@ nav ul li a:hover {
     background: #d35400 !important;
 }
 
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    z-index: 220;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    border-radius: 3px;
+    background: #333;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+}
+
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+    border: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    header nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: min(82%, 350px);
+        height: 100vh;
+        z-index: 200;
+        padding: 90px 30px 30px;
+        background: #fff;
+        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.15);
+        transition: right 0.35s ease;
+    }
+
+    header nav.open {
+        right: 0;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    header nav ul li a {
+        display: block;
+        padding: 14px 20px;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+
+    .mobile-overlay.open {
+        display: block;
+    }
+}
+
 /* ====================================================
    BUTTONS
    ==================================================== */
