@@ -1,0 +1,130 @@
+<?php include 'php-include/header.php'; ?>
+
+<!-- ====== HERO SECTION ====== -->
+<section class="hero" style="background-image: url('images/banner.jpg');">
+    <div class="hero-overlay">
+        <div class="hero-content">
+            <h1>Welcome to <span>8Silog Tuburan</span></h1>
+            <p>Your go-to place for authentic and delicious silog meals</p>
+            <div class="hero-buttons">
+                <a href="menu.html" class="btn-primary">View Our Menu</a>
+                <a href="booking.html" class="btn-secondary">Book a Table</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== ANNOUNCEMENT SECTION - RESPONSIVE ====== -->
+<section class="announcement">
+    <div class="container">
+        <div class="announcement-wrapper">
+            <div class="announcement-image">
+                <img src="images/humbasilog.jpg" alt="Humbasilog - New on the Menu">
+                <span class="badge">NEW</span>
+            </div>
+            <div class="announcement-content">
+                <div class="announcement-badge">New on the Menu</div>
+                <h2>Meet <span class="highlight">Humbasilog</span></h2>
+                <p class="announcement-desc">
+                    Your next must-try meal! Now available at <strong>8Silog Tuburan</strong>!
+                </p>
+                <div class="announcement-actions">
+                    <a href="menu.html" class="btn-primary">View Menu</a>
+                    <a href="booking.html" class="btn-secondary">Book a Table</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== UPCOMING EVENTS & PROMOS ====== -->
+<section class="events-promos">
+    <div class="container">
+        <div class="section-header">
+            <h2>Upcoming Events & Promos</h2>
+            <p>Check out our latest offers and special occasions at 8Silog!</p>
+        </div>
+        
+        <div class="events-grid">
+            <?php
+            // Sample events & promos data — replace with database later
+            $events = [
+                [
+                    'title' => 'Father\'s Day Dinner Special',
+                    'date' => 'June 21, 2026',
+                    'description' => 'Celebrate Father\'s Day with us and get a FREE iced tea for Dad with every 3 Silog meal orders. Because every hero deserves a refreshing treat.',
+                    'image' => 'fathersday.jpg',
+                    'type' => 'promo'
+                ],
+                [
+                    'title' => 'FREE DELIVERY within Poblacion, Tuburan!',
+                    'date' => 'July 21, 2026',
+                    'description' => 'Craving your favorite silog? We\'ll bring it straight to your doorstep. Fresh, hot and hassle-free.',
+                    'image' => 'freedelivery.jpg',
+                    'type' => 'promo'
+                ],
+                [
+                    'title' => 'Happy Fiesta TUBURANONS!',
+                    'date' => 'June 13, 2026',
+                    'description' => 'Fiesta Mode: ON — OPEN 24 HOURS throughout the Tuburan Fiesta!',
+                    'image' => 'fiesta.jpg',
+                    'type' => 'event'
+                ],
+                [
+                    'title' => 'Summer Silog Special',
+                    'date' => 'July 30, 2026',
+                    'description' => 'Enjoy our special summer menu with refreshing drinks and new silog combinations!',
+                    'image' => 'summer.jpg',
+                    'type' => 'promo'
+                ]
+            ];
+
+            foreach($events as $event) {
+                $badgeClass = $event['type'] === 'promo' ? 'badge-promo' : 'badge-event';
+                $badgeText = $event['type'] === 'promo' ? 'PROMO' : 'EVENT';
+                
+                echo "<div class='event-card'>";
+                echo "  <div class='event-image'>";
+                echo "      <img src='images/" . $event['image'] . "' alt='" . $event['title'] . "'>";
+                echo "      <span class='event-badge $badgeClass'>$badgeText</span>";
+                echo "      <span class='event-date-badge'>" . date('M d', strtotime($event['date'])) . "</span>";
+                echo "  </div>";
+                echo "  <div class='event-content'>";
+                echo "      <h3>" . $event['title'] . "</h3>";
+                echo "      <p class='event-date'>" . $event['date'] . "</p>";
+                echo "      <p class='event-desc'>" . $event['description'] . "</p>";
+                echo "      <a href='booking.html' class='btn-small'>Learn More</a>";
+                echo "  </div>";
+                echo "</div>";
+            }
+            ?>
+        </div>
+    </div>
+</section>
+
+<!-- ====== ABOUT TEASER ====== -->
+<section class="about-teaser">
+    <div class="container">
+        <div class="about-teaser-content">
+            <h2>About 8Silog Tuburan</h2>
+            <p>8Silog Tuburan is a local eatery that serves delicious and affordable silog meals, perfect for breakfast, lunch, or dinner. We take pride in our flavorful dishes and warm service.</p>
+            <div class="about-stats">
+                <div class="stat">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Branches</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">6K+</span>
+                    <span class="stat-label">Facebook Followers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-label">Silog Meals</span>
+                </div>
+            </div>
+            <a href="about.html" class="btn-primary">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<?php include 'php-include/footer.php'; ?>

@@ -1,0 +1,87 @@
+<?php include 'php-include/header.php'; ?>
+
+<section class="page-header">
+    <div class="container">
+        <h1>Book a Table</h1>
+        <p>Reserve your spot at 8Silog</p>
+    </div>
+</section>
+
+<section class="booking-section">
+    <div class="container">
+        <div class="booking-grid">
+            <div class="booking-form">
+                <h2>Make a Reservation</h2>
+                <form action="process-booking.php" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email (optional)</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branch">Branch</label>
+                        <select id="branch" name="branch" required>
+                            <option value="tuburan">Tuburan (Main)</option>
+                            <option value="balamban">Balamban</option>
+                            <option value="cordova">Cordova</option>
+                            <option value="tisa">Tisa, Cebu City</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Time</label>
+                            <input type="time" id="time" name="time" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guests">Number of Guests</label>
+                        <input type="number" id="guests" name="guests" min="1" max="20" value="2" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="special">Special Requests</label>
+                        <textarea id="special" name="special" rows="3" placeholder="Any special requests? (e.g., birthday, anniversary, dietary restrictions)"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Book Now</button>
+                </form>
+            </div>
+
+            <div class="booking-info">
+                <h3>Reservation Guidelines</h3>
+                <ul>
+                    <li>✅ Reservations are free</li>
+                    <li>✅ We hold tables for <strong>30 minutes</strong> after your booked time</li>
+                    <li>✅ For groups of 10+, please call us directly</li>
+                    <li>✅ Walk-ins are always welcome!</li>
+                </ul>
+
+                <h3>Contact Us for Large Groups</h3>
+                <p>📞 <strong>+63 945 647 6116</strong></p>
+
+                <div class="info-box">
+                    <h4>📍 Tuburan Branch</h4>
+                    <p>Arias-Regado Arcade, Poblacion 8, Tuburan, Cebu</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<?php include 'php-include/footer.php'; ?>

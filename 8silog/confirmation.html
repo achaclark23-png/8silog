@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - 8Silog</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ====================================================
+           CONFIRMATION PAGE ENHANCED STYLES
+           ==================================================== */
+
+        .confirmation-section {
+            padding: 80px 0;
+            background: #f9f9f9;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .confirmation-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 50px 45px;
+            border-radius: 16px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* ----- Success Icon ----- */
+        .confirmation-icon {
+            width: 90px;
+            height: 90px;
+            background: #27ae60;
+            color: #fff;
+            font-size: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 5px 30px rgba(39, 174, 96, 0.3);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .confirmation-box h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .confirmation-box .sub-message {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* ----- Order Details Card ----- */
+        .order-details-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px 30px;
+            text-align: left;
+            margin-bottom: 25px;
+            border-left: 4px solid #e67e22;
+        }
+
+        .order-details-card .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+
+        .order-details-card .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .order-details-card .detail-label {
+            color: #888;
+            font-weight: 500;
+        }
+
+        .order-details-card .detail-value {
+            color: #2c3e50;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .order-details-card .detail-value .order-number {
+            color: #e67e22;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* ----- Status Badge ----- */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-pending .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #f39c12;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        /* ----- Order Items List ----- */
+        .order-items-summary {
+            margin: 15px 0;
+        }
+
+        .order-items-summary .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .order-items-summary .item-row .item-name {
+            font-weight: 500;
+        }
+
+        .order-items-summary .item-row .item-qty {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        /* ----- Info Boxes ----- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .info-box {
+            background: #fdf2e9;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .info-box .info-icon {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .info-box h4 {
+            font-size: 0.85rem;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+
+        .info-box p {
+            font-size: 0.85rem;
+            color: #666;
+            margin: 0;
+        }
+
+        /* ----- Action Buttons ----- */
+        .confirmation-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .confirmation-actions .btn-primary {
+            background: #e67e22;
+            color: #fff;
+            border: 2px solid #e67e22;
+        }
+
+        .confirmation-actions .btn-primary:hover {
+            background: #d35400;
+            border-color: #d35400;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 12px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: transparent;
+            color: #2c3e50;
+            border: 2px solid #ddd;
+        }
+
+        .btn-outline:hover {
+            border-color: #e67e22;
+            color: #e67e22;
+            transform: scale(1.05);
+        }
+
+        /* ====================================================
+           RESPONSIVE
+           ==================================================== */
+        @media (max-width: 768px) {
+            .confirmation-section {
+                padding: 50px 0;
+            }
+
+            .confirmation-box {
+                padding: 30px 25px;
+                margin: 0 15px;
+            }
+
+            .confirmation-box h1 {
+                font-size: 2rem;
+            }
+
+            .confirmation-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2.8rem;
+            }
+
+            .order-details-card {
+                padding: 18px 20px;
+            }
+
+            .order-details-card .detail-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+                padding: 10px 0;
+            }
+
+            .order-details-card .detail-value {
+                text-align: left;
+                width: 100%;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .confirmation-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .confirmation-actions .btn-primary,
+            .confirmation-actions .btn-outline {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .confirmation-box {
+                padding: 25px 18px;
+            }
+
+            .confirmation-box h1 {
+                font-size: 1.6rem;
+            }
+
+            .confirmation-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2.2rem;
+            }
+
+            .order-details-card .detail-row {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <?php include 'php-include/header.php'; ?>
+
+    <section class="confirmation-section">
+        <div class="container">
+            <div class="confirmation-box">
+                <!-- Success Icon -->
+                <div class="confirmation-icon">✅</div>
+                
+                <h1>Order Confirmed!</h1>
+                <p class="sub-message">Thank you for your order. We'll prepare your meal right away!</p>
+
+                <!-- Order Details -->
+                <div class="order-details-card" id="orderDetails">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Status -->
+                <div style="margin-bottom: 20px;">
+                    <span class="status-badge status-pending">
+                        <span class="status-dot"></span>
+                        Pending
+                    </span>
+                </div>
+
+                <!-- Info Grid -->
+                <div class="info-grid">
+                    <div class="info-box">
+                        <span class="info-icon">⏱️</span>
+                        <h4>Estimated Time</h4>
+                        <p>15-20 minutes</p>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-icon">📞</span>
+                        <h4>Contact</h4>
+                        <p>+63 945 647 6116</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="confirmation-actions">
+                    <a href="menu.html" class="btn-primary">Order More</a>
+                    <a href="index.html" class="btn-outline">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <?php include 'php-include/footer.php'; ?>
+
+    <script>
+        // ====================================================
+        // GET URL PARAMETERS
+        // ====================================================
+        const params = new URLSearchParams(window.location.search);
+        const orderNumber = params.get('order') || 'N/A';
+        const customerName = params.get('name') || 'Customer';
+
+        // ====================================================
+        // LOAD ORDER DATA FROM localStorage
+        // ====================================================
+        function loadOrderDetails() {
+            const container = document.getElementById('orderDetails');
+            
+            // Try to get full order data from localStorage
+            const orderData = JSON.parse(localStorage.getItem('lastOrder'));
+            
+            if (orderData) {
+                // Build items list HTML
+                let itemsHtml = '';
+                let total = 0;
+                
+                orderData.items.forEach(item => {
+                    const subtotal = item.price * item.quantity;
+                    total += subtotal;
+                    itemsHtml += `
+                        <div class="item-row">
+                            <span class="item-name">${item.name} <span class="item-qty">× ${item.quantity}</span></span>
+                            <span>₱${subtotal.toFixed(2)}</span>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = `
+                    <div class="detail-row">
+                        <span class="detail-label">Order Number</span>
+                        <span class="detail-value"><span class="order-number">${orderNumber}</span></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Customer</span>
+                        <span class="detail-value">${customerName}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Delivery Type</span>
+                        <span class="detail-value">${orderData.deliveryType === 'delivery' ? '🚚 Delivery' : '📍 Pickup'}</span>
+                    </div>
+                    ${orderData.deliveryType === 'delivery' ? `
+                        <div class="detail-row">
+                            <span class="detail-label">Delivery Address</span>
+                            <span class="detail-value">${orderData.address || 'N/A'}</span>
+                        </div>
+                    ` : ''}
+                    <div class="detail-row">
+                        <span class="detail-label">Branch</span>
+                        <span class="detail-value">${orderData.branch || 'Tuburan'}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Payment Method</span>
+                        <span class="detail-value">${orderData.paymentMethod === 'gcash' ? '📱 GCash' : '💵 Cash'}</span>
+                    </div>
+                    <div class="detail-row" style="border-bottom: 2px solid #e67e22; padding-bottom: 12px; margin-bottom: 8px;">
+                        <span class="detail-label">Items</span>
+                        <span class="detail-value" style="text-align: right; width: 100%;">
+                            <div class="order-items-summary">
+                                ${itemsHtml}
+                            </div>
+                        </span>
+                    </div>
+                    <div class="detail-row" style="font-size: 1.1rem;">
+                        <span class="detail-label" style="font-weight: 700; color: #2c3e50;">Total</span>
+                        <span class="detail-value" style="color: #e67e22; font-weight: 700; font-size: 1.3rem;">₱${total.toFixed(2)}</span>
+                    </div>
+                    ${orderData.specialInstructions && orderData.specialInstructions !== 'None' ? `
+                        <div class="detail-row">
+                            <span class="detail-label">Special Instructions</span>
+                            <span class="detail-value" style="font-weight: 400; color: #666;">${orderData.specialInstructions}</span>
+                        </div>
+                    ` : ''}
+                    <div class="detail-row">
+                        <span class="detail-label">Order Date</span>
+                        <span class="detail-value" style="font-weight: 400; color: #888; font-size: 0.85rem;">${orderData.orderDate || new Date().toLocaleString()}</span>
+                    </div>
+                `;
+            } else {
+                // Fallback: show basic info only
+                container.innerHTML = `
+                    <div class="detail-row">
+                        <span class="detail-label">Order Number</span>
+                        <span class="detail-value"><span class="order-number">${orderNumber}</span></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Customer</span>
+                        <span class="detail-value">${customerName}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Status</span>
+                        <span class="detail-value"><span class="status-badge status-pending" style="font-size:0.75rem;padding:3px 14px;"><span class="status-dot"></span> Pending</span></span>
+                    </div>
+                `;
+            }
+        }
+
+        // ====================================================
+        // INIT
+        // ====================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrderDetails();
+        });
+    </script>
+</body>
+</html>

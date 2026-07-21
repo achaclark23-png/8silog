@@ -1,0 +1,143 @@
+<?php include 'php-include/header.php'; ?>
+
+<section class="page-header">
+    <div class="container">
+        <h1>📸 Our Gallery</h1>
+        <p>Memorable moments and events at 8Silog Tuburan</p>
+    </div>
+</section>
+
+<!-- Category Filters -->
+<section class="gallery-filters">
+    <div class="container">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">📷 All</button>
+            <button class="filter-btn" data-filter="valentines">❤️ Valentine's</button>
+            <button class="filter-btn" data-filter="fiesta">🎉 Fiesta</button>
+            <button class="filter-btn" data-filter="birthday">🎂 Birthday</button>
+            <button class="filter-btn" data-filter="anniversary">💑 Anniversary</button>
+            <button class="filter-btn" data-filter="christmas">🎄 Christmas</button>
+            <button class="filter-btn" data-filter="newyear">🎆 New Year</button>
+            <button class="filter-btn" data-filter="other">📌 Other Events</button>
+        </div>
+    </div>
+</section>
+<!-- Events Section sa Gallery Page -->
+<section class="events-section">
+    <div class="container">
+        <h2>📅 Upcoming & Past Events</h2>
+        <div class="events-timeline">
+            <!-- Upcoming Events -->
+            <div class="events-group">
+                <h3>🟢 Upcoming</h3>
+                <div class="event-cards">
+                    <!-- Same event cards as above -->
+                </div>
+            </div>
+            <!-- Past Events (with photos) -->
+            <div class="events-group">
+                <h3>📸 Past Events</h3>
+                <div class="event-cards">
+                    <!-- Links to gallery photos -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Gallery Grid -->
+<section class="gallery-grid-section">
+    <div class="container">
+        <div class="gallery-grid" id="galleryGrid">
+            <?php
+            // Sample gallery data — ilisdan ni sa database later
+            $gallery_items = [
+                [
+                    'id' => 1,
+                    'title' => 'Valentine\'s Special 2025',
+                    'category' => 'valentines',
+                    'image' => 'valentines1.jpg',
+                    'date' => 'February 14, 2025'
+                ],
+                [
+                    'id' => 2,
+                    'title' => 'Tuburan Fiesta 2025',
+                    'category' => 'fiesta',
+                    'image' => 'fiesta1.jpg',
+                    'date' => 'June 15, 2025'
+                ],
+                [
+                    'id' => 3,
+                    'title' => 'Birthday Celebration',
+                    'category' => 'birthday',
+                    'image' => 'birthday1.jpg',
+                    'date' => 'March 10, 2025'
+                ],
+                [
+                    'id' => 4,
+                    'title' => 'Couple\'s Anniversary Dinner',
+                    'category' => 'anniversary',
+                    'image' => 'anniversary1.jpg',
+                    'date' => 'April 5, 2025'
+                ],
+                [
+                    'id' => 5,
+                    'title' => 'Christmas Party 2024',
+                    'category' => 'christmas',
+                    'image' => 'christmas1.jpg',
+                    'date' => 'December 20, 2024'
+                ],
+                [
+                    'id' => 6,
+                    'title' => 'New Year Countdown',
+                    'category' => 'newyear',
+                    'image' => 'newyear1.jpg',
+                    'date' => 'January 1, 2025'
+                ],
+                [
+                    'id' => 7,
+                    'title' => 'Family Reunion',
+                    'category' => 'other',
+                    'image' => 'reunion1.jpg',
+                    'date' => 'May 20, 2025'
+                ],
+                [
+                    'id' => 8,
+                    'title' => 'Valentine\'s Dinner Date',
+                    'category' => 'valentines',
+                    'image' => 'valentines2.jpg',
+                    'date' => 'February 14, 2024'
+                ],
+                [
+                    'id' => 9,
+                    'title' => 'Fiesta Celebration',
+                    'category' => 'fiesta',
+                    'image' => 'fiesta2.jpg',
+                    'date' => 'June 20, 2024'
+                ],
+            ];
+
+            foreach($gallery_items as $item) {
+                echo "<div class='gallery-item' data-category='" . $item['category'] . "'>";
+                echo "    <div class='gallery-item-inner'>";
+                echo "        <img src='assets/images/gallery/" . $item['image'] . "' alt='" . $item['title'] . "'>";
+                echo "        <div class='gallery-overlay'>";
+                echo "            <h3>" . $item['title'] . "</h3>";
+                echo "            <p class='gallery-date'>📅 " . $item['date'] . "</p>";
+                echo "            <span class='gallery-category-badge'>" . ucfirst($item['category']) . "</span>";
+                echo "        </div>";
+                echo "    </div>";
+                echo "</div>";
+            }
+            ?>
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox Modal (for full-size viewing) -->
+<div class="lightbox" id="lightbox">
+    <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+    <img class="lightbox-content" id="lightboxImg">
+    <div id="lightboxCaption"></div>
+</div>
+
+<?php include 'php-include/footer.php'; ?>

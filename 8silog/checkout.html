@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - 8Silog</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ====================================================
+           CHECKOUT PAGE ENHANCED STYLES
+           ==================================================== */
+
+        .checkout-section {
+            padding: 60px 0;
+            background: #f9f9f9;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* ===== ORDER SUMMARY ===== */
+        .order-summary {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h2 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .order-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .order-items li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .order-items li:last-child {
+            border-bottom: none;
+        }
+
+        .order-items .item-thumb {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #f0f0f0;
+        }
+
+        .order-items .item-details {
+            flex: 1;
+        }
+
+        .order-items .item-details .item-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.95rem;
+        }
+
+        .order-items .item-details .item-meta {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .order-items .item-price {
+            font-weight: 600;
+            color: #e67e22;
+            white-space: nowrap;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            margin-top: 15px;
+            border-top: 2px solid #e67e22;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .order-total .total-amount {
+            color: #e67e22;
+            font-size: 1.4rem;
+        }
+
+        .order-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .order-actions .btn-secondary-sm {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .order-actions .btn-secondary-sm:hover {
+            background: #ddd;
+        }
+
+        /* ===== CHECKOUT FORM ===== */
+        .checkout-form {
+            background: #fff;
+            padding: 35px 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .checkout-form h2 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #e67e22;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.1);
+        }
+
+        .form-group input.error,
+        .form-group select.error,
+        .form-group textarea.error {
+            border-color: #e74c3c;
+        }
+
+        .form-group .error-message {
+            color: #e74c3c;
+            font-size: 0.8rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-group .error-message.show {
+            display: block;
+        }
+
+        /* ===== PAYMENT METHOD DETAILS ===== */
+        .payment-details {
+            background: #fdf2e9;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .payment-details.show {
+            display: block;
+        }
+
+        .payment-details p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .payment-details .gcash-number {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        /* ===== SUBMIT BUTTON ===== */
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            background: #e67e22;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(230, 126, 34, 0.3);
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-submit.loading {
+            background: #d35400;
+            pointer-events: none;
+        }
+
+        .btn-submit.loading .btn-text {
+            visibility: hidden;
+        }
+
+        .btn-submit.loading::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== EMPTY CART ===== */
+        .empty-cart-checkout {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-cart-checkout .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .empty-cart-checkout h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .empty-cart-checkout p {
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        /* ====================================================
+           RESPONSIVE
+           ==================================================== */
+        @media (max-width: 992px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .order-summary {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .checkout-section {
+                padding: 40px 0;
+            }
+
+            .checkout-form {
+                padding: 25px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .order-items li {
+                padding: 10px 0;
+            }
+
+            .order-items .item-thumb {
+                width: 40px;
+                height: 40px;
+            }
+
+            .order-total {
+                font-size: 1rem;
+            }
+
+            .order-total .total-amount {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .order-summary {
+                padding: 20px;
+            }
+
+            .order-items .item-details .item-name {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <?php include 'php-include/header.php'; ?>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Checkout</h1>
+            <p>Complete your order</p>
+        </div>
+    </section>
+
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-grid">
+                <!-- ===== ORDER SUMMARY ===== -->
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    <div id="orderSummary">
+                        <!-- Will be rendered by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- ===== CUSTOMER DETAILS FORM ===== -->
+                <div class="checkout-form">
+                    <h2>Customer Details</h2>
+                    <form id="checkoutForm" onsubmit="placeOrder(event)" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" placeholder="Juan Dela Cruz" required>
+                                <div class="error-message" id="nameError">Please enter your full name</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="09123456789" required>
+                                <div class="error-message" id="phoneError">Please enter a valid phone number</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span style="color:#999;font-weight:400;">(optional)</span></label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="deliveryType">Delivery Type <span class="required">*</span></label>
+                                <select id="deliveryType" name="deliveryType" onchange="toggleAddress()" required>
+                                    <option value="pickup">Pickup</option>
+                                    <option value="delivery">Delivery</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="branch">Branch <span class="required">*</span></label>
+                                <select id="branch" name="branch" required>
+                                    <option value="Tuburan">Tuburan (Main)</option>
+                                    <option value="Balamban">Balamban</option>
+                                    <option value="Cordova">Cordova</option>
+                                    <option value="Tisa">Tisa, Cebu City</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="addressGroup" style="display:none;">
+                            <label for="address">Delivery Address <span class="required">*</span></label>
+                            <textarea id="address" name="address" rows="3" placeholder="House number, street, barangay, city"></textarea>
+                            <div class="error-message" id="addressError">Please enter your delivery address</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paymentMethod">Payment Method <span class="required">*</span></label>
+                            <select id="paymentMethod" name="paymentMethod" onchange="togglePaymentDetails()" required>
+                                <option value="cash">Cash on Pickup/Delivery</option>
+                                <option value="gcash">GCash</option>
+                            </select>
+                        </div>
+
+                        <!-- GCash Details -->
+                        <div class="payment-details" id="gcashDetails">
+                            <p>📱 Send payment to:</p>
+                            <p class="gcash-number">09123456789</p>
+                            <p style="font-size:0.85rem;color:#888;">Reference: <span id="gcashRef">8SILOG-[YOUR NAME]</span></p>
+                            <p style="font-size:0.85rem;color:#888;">Please screenshot your payment and send it to our page.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialInstructions">Special Instructions</label>
+                            <textarea id="specialInstructions" name="specialInstructions" rows="2" placeholder="Any special requests? (e.g., extra sauce, no onions)"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit" id="placeOrderBtn">
+                            <span class="btn-text">Place Order</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <?php include 'php-include/footer.php'; ?>
+
+    <script>
+        // ====================================================
+        // CART DATA
+        // ====================================================
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // ====================================================
+        // RENDER ORDER SUMMARY
+        // ====================================================
+        function renderOrderSummary() {
+            const container = document.getElementById('orderSummary');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart-checkout">
+                        <div class="empty-icon">🛒</div>
+                        <h3>Your cart is empty</h3>
+                        <p>Browse our menu and add your favorite silog meals!</p>
+                        <a href="menu.html" class="btn-primary">Go to Menu</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `<ul class="order-items">`;
+            let total = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                html += `
+                    <li>
+                        <img src="images/${item.image || 'placeholder.jpg'}" alt="${item.name}" class="item-thumb" onerror="this.src='images/placeholder.jpg'">
+                        <div class="item-details">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-meta">× ${item.quantity}</div>
+                        </div>
+                        <span class="item-price">₱${subtotal.toFixed(2)}</span>
+                    </li>
+                `;
+            });
+
+            html += `
+                    </ul>
+                    <div class="order-total">
+                        <span>Total</span>
+                        <span class="total-amount">₱${total.toFixed(2)}</span>
+                    </div>
+                    <div class="order-actions">
+                        <a href="menu.html" class="btn-secondary-sm">← Edit Order</a>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        // ====================================================
+        // TOGGLE ADDRESS FIELD
+        // ====================================================
+        function toggleAddress() {
+            const deliveryType = document.getElementById('deliveryType').value;
+            const addressGroup = document.getElementById('addressGroup');
+            const addressInput = document.getElementById('address');
+            
+            if (deliveryType === 'delivery') {
+                addressGroup.style.display = 'block';
+                addressInput.required = true;
+            } else {
+                addressGroup.style.display = 'none';
+                addressInput.required = false;
+            }
+        }
+
+        // ====================================================
+        // TOGGLE PAYMENT DETAILS
+        // ====================================================
+        function togglePaymentDetails() {
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const gcashDetails = document.getElementById('gcashDetails');
+            const nameInput = document.getElementById('name');
+            
+            if (paymentMethod === 'gcash') {
+                gcashDetails.classList.add('show');
+                // Update reference with customer name
+                const name = nameInput.value || 'YOUR NAME';
+                document.getElementById('gcashRef').textContent = `8SILOG-${name.toUpperCase()}`;
+            } else {
+                gcashDetails.classList.remove('show');
+            }
+        }
+
+        // Update GCash reference when name changes
+        document.getElementById('name').addEventListener('input', function() {
+            if (document.getElementById('paymentMethod').value === 'gcash') {
+                const name = this.value || 'YOUR NAME';
+                document.getElementById('gcashRef').textContent = `8SILOG-${name.toUpperCase()}`;
+            }
+        });
+
+        // ====================================================
+        // FORM VALIDATION
+        // ====================================================
+        function validateField(input, errorId, condition) {
+            const errorEl = document.getElementById(errorId);
+            if (!condition) {
+                input.classList.add('error');
+                errorEl.classList.add('show');
+                return false;
+            } else {
+                input.classList.remove('error');
+                errorEl.classList.remove('show');
+                return true;
+            }
+        }
+
+        // ====================================================
+        // PLACE ORDER
+        // ====================================================
+        function placeOrder(event) {
+            event.preventDefault();
+
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            // Get form elements
+            const nameInput = document.getElementById('name');
+            const phoneInput = document.getElementById('phone');
+            const deliveryType = document.getElementById('deliveryType').value;
+            const addressInput = document.getElementById('address');
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const branch = document.getElementById('branch').value;
+
+            // Validate fields
+            let isValid = true;
+
+            // Validate Name
+            if (!validateField(nameInput, 'nameError', nameInput.value.trim().length >= 2)) {
+                isValid = false;
+            }
+
+            // Validate Phone
+            const phoneRegex = /^[0-9]{10,11}$/;
+            if (!validateField(phoneInput, 'phoneError', phoneRegex.test(phoneInput.value.replace(/[^0-9]/g, '')))) {
+                isValid = false;
+            }
+
+            // Validate Address if delivery
+            if (deliveryType === 'delivery') {
+                if (!validateField(addressInput, 'addressError', addressInput.value.trim().length >= 5)) {
+                    isValid = false;
+                }
+            }
+
+            if (!isValid) {
+                // Scroll to first error
+                const firstError = document.querySelector('.error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstError.focus();
+                }
+                return;
+            }
+
+            // --- LOADING STATE ---
+            const submitBtn = document.getElementById('placeOrderBtn');
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            // Simulate network delay
+            setTimeout(() => {
+                // Get form data
+                const name = nameInput.value.trim();
+                const phone = phoneInput.value.trim();
+                const address = deliveryType === 'delivery' ? addressInput.value.trim() : 'Pickup';
+
+                // Generate mock order number
+                const orderNumber = '8S-' + Date.now().toString().slice(-6);
+
+                // Build order data
+                const orderData = {
+                    orderNumber: orderNumber,
+                    customerName: name,
+                    customerPhone: phone,
+                    deliveryType: deliveryType,
+                    address: address,
+                    branch: branch,
+                    paymentMethod: paymentMethod,
+                    items: cart,
+                    total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                    specialInstructions: document.getElementById('specialInstructions').value.trim() || 'None',
+                    orderDate: new Date().toLocaleString()
+                };
+
+                // Save to localStorage (for confirmation page)
+                localStorage.setItem('lastOrder', JSON.stringify(orderData));
+
+                // Clear cart
+                localStorage.removeItem('cart');
+
+                // Redirect to confirmation page
+                window.location.href = `confirmation.html?order=${orderNumber}&name=${encodeURIComponent(name)}`;
+
+            }, 1200);
+        }
+
+        // ====================================================
+        // INIT
+        // ====================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            renderOrderSummary();
+            
+            // Check if cart is empty and redirect if needed
+            if (cart.length === 0) {
+                // Show empty state only, don't redirect automatically
+                // User can click "Go to Menu" button
+            }
+        });
+    </script>
+</body>
+</html>

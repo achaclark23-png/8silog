@@ -1,0 +1,87 @@
+<?php include 'php-include/header.php'; ?>
+
+<section class="page-header">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you!</p>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-grid">
+            <!-- Contact Details -->
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                
+                <div class="info-item">
+                    <h3>📍 Address</h3>
+                    <p>Arias-Regado Arcade, Poblacion 8, Tuburan, Cebu</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>📞 Phone</h3>
+                    <p><a href="tel:+639456476116">+63 945 647 6116</a></p>
+                </div>
+
+                <div class="info-item">
+                    <h3>🕐 Operating Hours</h3>
+                    <p>Daily: 7:00 AM - 11:30 PM</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>📱 Social Media</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=100091284997452" target="_blank" class="social-link">Facebook</a>
+                        <a href="#" target="_blank" class="social-link">Instagram</a>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <h3>🚚 Delivery</h3>
+                    <p><strong>FREE DELIVERY</strong> within Poblacion, Tuburan!</p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2>Send us a Message</h2>
+                <form action="send-message.php" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject">
+                            <option value="general">General Inquiry</option>
+                            <option value="booking">Table Reservation</option>
+                            <option value="delivery">Delivery Question</option>
+                            <option value="feedback">Feedback</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<?php include 'php-include/footer.php'; ?>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - 8Silog</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ====================================================
+           ENHANCED CART STYLES
+           ==================================================== */
+
+        /* ----- Floating Cart Button ----- */
+        .cart-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            background: #e67e22;
+            color: #fff;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 25px rgba(230, 126, 34, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .cart-floating:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(230, 126, 34, 0.6);
+        }
+
+        .cart-floating .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(231, 76, 60, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .cart-floating .cart-badge.pop {
+            animation: popBadge 0.3s ease;
+        }
+
+        @keyframes popBadge {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+            100% { transform: scale(1); }
+        }
+
+        /* ----- Slide-in Cart Sidebar ----- */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 420px;
+            max-width: 90vw;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        /* ----- Cart Sidebar Header ----- */
+        .cart-header {
+            padding: 20px 25px;
+            background: #2c3e50;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .cart-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .cart-header .cart-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cart-header .cart-close:hover {
+            transform: rotate(90deg);
+        }
+
+        /* ----- Cart Items List ----- */
+        .cart-items-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 25px;
+        }
+
+        .cart-items-list .empty-cart {
+            text-align: center;
+            color: #999;
+            padding: 40px 0;
+        }
+
+        .cart-items-list .empty-cart .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            animation: slideInItem 0.3s ease;
+        }
+
+        @keyframes slideInItem {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .cart-item img {
+            width: 55px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.95rem;
+            margin: 0 0 2px;
+            color: #2c3e50;
+        }
+
+        .cart-item-info .item-price {
+            font-size: 0.85rem;
+            color: #e67e22;
+            font-weight: 600;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-item-qty button {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 50%;
+            background: #f0f0f0;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 1rem;
+        }
+
+        .cart-item-qty button:hover {
+            background: #ddd;
+        }
+
+        .cart-item-qty .qty-num {
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px;
+            transition: transform 0.2s;
+        }
+
+        .cart-item-remove:hover {
+            transform: scale(1.2);
+        }
+
+        /* ----- Cart Footer (Total + Checkout) ----- */
+        .cart-footer {
+            padding: 20px 25px;
+            border-top: 2px solid #f0f0f0;
+            background: #fafafa;
+            flex-shrink: 0;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .cart-total .total-amount {
+            color: #e67e22;
+        }
+
+        .cart-footer .btn-checkout {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #e67e22;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cart-footer .btn-checkout:hover {
+            background: #d35400;
+        }
+
+        .cart-footer .btn-checkout:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* ----- Overlay ----- */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s ease;
+        }
+
+        .cart-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ----- Toast Notification ----- */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: #2c3e50;
+            color: #fff;
+            padding: 14px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1100;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 350px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast .toast-icon {
+            font-size: 1.5rem;
+        }
+
+        /* ====================================================
+           ENHANCED ADD TO ORDER BUTTON
+           ==================================================== */
+
+        /* ----- Order Controls Container ----- */
+        .order-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ----- Quantity Buttons ----- */
+        .order-controls .btn-decrease,
+        .order-controls .btn-increase {
+            width: 32px;
+            height: 32px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50%;
+            background: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .order-controls .btn-decrease:hover,
+        .order-controls .btn-increase:hover {
+            border-color: #e67e22;
+            color: #e67e22;
+            transform: scale(1.05);
+        }
+
+        .order-controls .btn-decrease:active,
+        .order-controls .btn-increase:active {
+            transform: scale(0.92);
+        }
+
+        .order-controls .btn-decrease:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ----- Quantity Display ----- */
+        .order-controls .qty-display {
+            min-width: 28px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+
+        /* ----- Add to Order Button (ENHANCED) ----- */
+        .order-controls .btn-add {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 25px;
+            background: #e67e22;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+            min-width: 120px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .order-controls .btn-add:hover:not(:disabled) {
+            background: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        .order-controls .btn-add:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .order-controls .btn-add:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* ----- Button Loading State ----- */
+        .order-controls .btn-add.loading {
+            background: #d35400;
+            pointer-events: none;
+        }
+
+        .order-controls .btn-add.loading .btn-text {
+            visibility: hidden;
+        }
+
+        .order-controls .btn-add.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ----- Button Success State (Added to Cart) ----- */
+        .order-controls .btn-add.added {
+            background: #27ae60;
+            pointer-events: none;
+        }
+
+        .order-controls .btn-add.added .btn-text {
+            visibility: visible;
+        }
+
+        /* ----- Button Pulse Animation (for attention) ----- */
+        .order-controls .btn-add.pulse {
+            animation: pulseBtn 0.6s ease 2;
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        /* ----- Responsive ----- */
+        @media (max-width: 576px) {
+            .cart-floating {
+                width: 55px;
+                height: 55px;
+                font-size: 1.4rem;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                max-width: 100%;
+                right: -100%;
+            }
+
+            .cart-item {
+                gap: 10px;
+            }
+
+            .cart-item img {
+                width: 45px;
+                height: 45px;
+            }
+
+            .toast {
+                right: 15px;
+                left: 15px;
+                max-width: none;
+                bottom: 80px;
+            }
+
+            .order-controls .btn-add {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+                min-width: 90px;
+                height: 34px;
+            }
+
+            .order-controls .btn-decrease,
+            .order-controls .btn-increase {
+                width: 28px;
+                height: 28px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <?php include 'php-include/header.php'; ?>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Menu</h1>
+            <p>Delicious silog meals made fresh daily</p>
+        </div>
+    </section>
+
+    <!-- ====== FLOATING CART BUTTON ====== -->
+    <button class="cart-floating" id="cartToggle" aria-label="Open Cart">
+        🛒
+        <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+
+    <!-- ====== OVERLAY ====== -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- ====== CART SIDEBAR ====== -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button class="cart-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-items-list" id="cartItemsList">
+            <!-- Cart items will be rendered here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span class="total-amount" id="cartTotal">₱0.00</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn" disabled>Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- ====== TOAST NOTIFICATION ====== -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span id="toastMessage">Item added to cart!</span>
+    </div>
+
+    <!-- ====== MENU SECTION ====== -->
+    <section class="menu-section">
+        <div class="container">
+            <div class="menu-category">
+                <h2>Silog Meals</h2>
+                <div class="menu-grid" id="menuGrid"></div>
+            </div>
+
+            <div class="menu-category">
+                <h2>Sides & Drinks</h2>
+                <div class="menu-grid" id="sidesGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <?php include 'php-include/footer.php'; ?>
+
+    <script>
+        // ====================================================
+        // MENU DATA
+        // ====================================================
+        const menuData = {
+            silog: [
+                { id: 1, name: 'Tapsilog', description: 'Tapa + sinangag + itlog', price: 120, image: 'chiksilog.jpg' },
+                { id: 2, name: 'Tocilog', description: 'Tocino + sinangag + itlog', price: 110, image: 'chiksilog.jpg' },
+                { id: 3, name: 'Longsilog', description: 'Longganisa + sinangag + itlog', price: 115, image: 'chiksilog.jpg' },
+                { id: 4, name: 'Hamsilog', description: 'Ham + sinangag + itlog', price: 105, image: 'chiksilog.jpg' },
+                { id: 5, name: 'Bangsilog', description: 'Bangus + sinangag + itlog', price: 120, image: 'chiksilog.jpg' },
+                { id: 6, name: 'Cornedsilog', description: 'Corned beef + sinangag + itlog', price: 110, image: 'chiksilog.jpg' }
+            ],
+            sides: [
+                { id: 7, name: 'Extra Rice', description: 'Extra sinangag', price: 15, image: 'chiksilog.jpg' },
+                { id: 8, name: 'Itlog', description: 'Fried egg', price: 15, image: 'chiksilog.jpg' },
+                { id: 9, name: 'Soft Drinks', description: 'Coke, Sprite, Royal', price: 30, image: 'chiksilog.jpg' },
+                { id: 10, name: 'Water', description: 'Bottled water', price: 10, image: 'chiksilog.jpg' }
+            ]
+        };
+
+        // ====================================================
+        // CART STATE
+        // ====================================================
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let toastTimer = null;
+
+        // ====================================================
+        // DOM REFS
+        // ====================================================
+        const cartToggle = document.getElementById('cartToggle');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartClose = document.getElementById('cartClose');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartBadge = document.getElementById('cartBadge');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // ====================================================
+        // RENDER MENU
+        // ====================================================
+        function renderMenu() {
+            const silogContainer = document.getElementById('menuGrid');
+            const sidesContainer = document.getElementById('sidesGrid');
+
+            silogContainer.innerHTML = menuData.silog.map(item => `
+                <div class="menu-item" data-id="${item.id}">
+                    <img src="images/${item.image}" alt="${item.name}" onerror="this.src='images/placeholder.jpg'">
+                    <div class="menu-item-content">
+                        <h3>${item.name}</h3>
+                        <p class="description">${item.description}</p>
+                        <p class="price">₱${item.price.toFixed(2)}</p>
+                        <div class="order-controls">
+                            <button class="btn-decrease" onclick="updateQuantity(${item.id}, -1)">−</button>
+                            <span class="qty-display" id="qty-${item.id}">0</span>
+                            <button class="btn-increase" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button class="btn-add" id="addBtn-${item.id}" onclick="addToCart(${item.id})">
+                                <span class="btn-text">Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            sidesContainer.innerHTML = menuData.sides.map(item => `
+                <div class="menu-item" data-id="${item.id}">
+                    <img src="images/${item.image}" alt="${item.name}" onerror="this.src='images/placeholder.jpg'">
+                    <div class="menu-item-content">
+                        <h3>${item.name}</h3>
+                        <p class="description">${item.description}</p>
+                        <p class="price">₱${item.price.toFixed(2)}</p>
+                        <div class="order-controls">
+                            <button class="btn-decrease" onclick="updateQuantity(${item.id}, -1)">−</button>
+                            <span class="qty-display" id="qty-${item.id}">0</span>
+                            <button class="btn-increase" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button class="btn-add" id="addBtn-${item.id}" onclick="addToCart(${item.id})">
+                                <span class="btn-text">Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add loaded class for fade-in
+            document.querySelectorAll('.menu-grid').forEach(grid => grid.classList.add('loaded'));
+        }
+
+        // ====================================================
+        // QUANTITY CONTROLS
+        // ====================================================
+        function updateQuantity(itemId, change) {
+            const qtyDisplay = document.getElementById('qty-' + itemId);
+            if (!qtyDisplay) return;
+            let currentQty = parseInt(qtyDisplay.textContent) || 0;
+            let newQty = Math.max(0, currentQty + change);
+            qtyDisplay.textContent = newQty;
+
+            // Enable/disable decrease button
+            const decreaseBtn = qtyDisplay.parentElement.querySelector('.btn-decrease');
+            if (decreaseBtn) {
+                decreaseBtn.disabled = newQty === 0;
+            }
+        }
+
+        // ====================================================
+        // ADD TO CART (ENHANCED)
+        // ====================================================
+        function addToCart(itemId) {
+            const qtyDisplay = document.getElementById('qty-' + itemId);
+            const addBtn = document.getElementById('addBtn-' + itemId);
+            
+            if (!qtyDisplay || !addBtn) return;
+            
+            let qty = parseInt(qtyDisplay.textContent) || 0;
+            
+            // Validate quantity
+            if (qty <= 0) {
+                // Shake the button to indicate error
+                addBtn.classList.add('pulse');
+                setTimeout(() => addBtn.classList.remove('pulse'), 600);
+                showToast('⚠️ Please select a quantity first.', 'warning');
+                return;
+            }
+
+            // Find item in menu data
+            const allItems = [...menuData.silog, ...menuData.sides];
+            const menuItem = allItems.find(item => item.id === itemId);
+            if (!menuItem) return;
+
+            // --- LOADING STATE ---
+            addBtn.classList.add('loading');
+            addBtn.disabled = true;
+
+            // Simulate network delay (300ms) for realistic feel
+            setTimeout(() => {
+                // Check if item already in cart
+                const existingItem = cart.find(item => item.id === itemId);
+                if (existingItem) {
+                    existingItem.quantity += qty;
+                } else {
+                    cart.push({
+                        id: menuItem.id,
+                        name: menuItem.name,
+                        price: menuItem.price,
+                        quantity: qty,
+                        image: menuItem.image
+                    });
+                }
+
+                // Reset quantity display
+                qtyDisplay.textContent = '0';
+                
+                // Disable decrease button
+                const decreaseBtn = qtyDisplay.parentElement.querySelector('.btn-decrease');
+                if (decreaseBtn) decreaseBtn.disabled = true;
+
+                // Save to localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Update UI
+                updateCartUI();
+
+                // --- SUCCESS STATE ---
+                addBtn.classList.remove('loading');
+                addBtn.classList.add('added');
+                addBtn.querySelector('.btn-text').textContent = '✅ Added!';
+
+                // Show toast
+                showToast(`✅ ${menuItem.name} added to cart!`, 'success');
+
+                // Reset button after 1.5 seconds
+                setTimeout(() => {
+                    addBtn.classList.remove('added');
+                    addBtn.querySelector('.btn-text').textContent = 'Add to Order';
+                    addBtn.disabled = false;
+                }, 1500);
+
+            }, 350);
+        }
+
+        // ====================================================
+        // CART UI UPDATE
+        // ====================================================
+        function updateCartUI() {
+            // Update badge
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartBadge.textContent = totalItems;
+            cartBadge.classList.remove('pop');
+            if (totalItems > 0) {
+                cartBadge.classList.add('pop');
+            }
+
+            // Update checkout button
+            checkoutBtn.disabled = cart.length === 0;
+
+            // Render cart items
+            renderCartItems();
+
+            // Update total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `₱${total.toFixed(2)}`;
+        }
+
+        // ====================================================
+        // RENDER CART ITEMS (Sidebar)
+        // ====================================================
+        function renderCartItems() {
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-icon">🛒</div>
+                        <p>Your cart is empty</p>
+                        <p style="font-size:0.85rem;color:#bbb;">Browse our menu and add your favorites!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItemsList.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <img src="images/${item.image || 'placeholder.jpg'}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <span class="item-price">₱${item.price.toFixed(2)}</span>
+                    </div>
+                    <div class="cart-item-qty">
+                        <button onclick="updateCartQty(${index}, -1)">−</button>
+                        <span class="qty-num">${item.quantity}</span>
+                        <button onclick="updateCartQty(${index}, 1)">+</button>
+                    </div>
+                    <button class="cart-item-remove" onclick="removeFromCart(${index})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        // ====================================================
+        // CART QUANTITY / REMOVE
+        // ====================================================
+        function updateCartQty(index, change) {
+            const newQty = cart[index].quantity + change;
+            if (newQty <= 0) {
+                cart.splice(index, 1);
+            } else {
+                cart[index].quantity = newQty;
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            const removed = cart[index];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+            showToast(`🗑️ Removed ${removed.name} from cart`, 'info');
+        }
+
+        // ====================================================
+        // TOAST NOTIFICATION
+        // ====================================================
+        function showToast(message, type = 'success') {
+            const icons = {
+                success: '✅',
+                warning: '⚠️',
+                info: 'ℹ️',
+                error: '❌'
+            };
+            toastMessage.textContent = message;
+            toast.querySelector('.toast-icon').textContent = icons[type] || '✅';
+            
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // ====================================================
+        // SIDEBAR TOGGLE
+        // ====================================================
+        function openCart() {
+            cartSidebar.classList.add('open');
+            cartOverlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartSidebar.classList.remove('open');
+            cartOverlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        cartToggle.addEventListener('click', openCart);
+        cartClose.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // Close with ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCart();
+        });
+
+        // ====================================================
+        // CHECKOUT
+        // ====================================================
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return;
+            closeCart();
+            window.location.href = 'checkout.html';
+        });
+
+        // ====================================================
+        // INIT
+        // ====================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMenu();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Order - 8Silog</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <?php include 'php-include/header.php'; ?>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Your Order</h1>
+            <p>Review your items and proceed to checkout</p>
+        </div>
+    </section>
+
+    <section class="cart-section">
+        <div class="container">
+            <div id="cartContent">
+                <!-- Cart items will be rendered here -->
+            </div>
+        </div>
+    </section>
+
+    <?php include 'php-include/footer.php'; ?>
+
+    <script>
+        // ========== CART FUNCTIONS ==========
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function renderCart() {
+            const container = document.getElementById('cartContent');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <h2>Your cart is empty</h2>
+                        <p>Browse our menu and add your favorite silog meals!</p>
+                        <a href="menu.html" class="btn-primary">View Menu</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `
+                <div class="cart-items">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+
+                html += `
+                    <tr>
+                        <td>
+                            <div class="cart-item-info">
+                                <img src="assets/images/${item.image || 'placeholder.jpg'}" alt="${item.name}" width="50" height="50">
+                                <strong>${item.name}</strong>
+                            </div>
+                        </td>
+                        <td>₱${item.price.toFixed(2)}</td>
+                        <td>
+                            <button class="btn-qty" onclick="updateCartQty(${index}, -1)">−</button>
+                            <span class="qty">${item.quantity}</span>
+                            <button class="btn-qty" onclick="updateCartQty(${index}, 1)">+</button>
+                        </td>
+                        <td>₱${subtotal.toFixed(2)}</td>
+                        <td><button class="btn-remove" onclick="removeFromCart(${index})">Remove</button></td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3"><strong>Total</strong></td>
+                                <td><strong>₱${total.toFixed(2)}</strong></td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <div class="cart-actions">
+                        <a href="menu.html" class="btn-secondary">Continue Ordering</a>
+                        <a href="checkout.html" class="btn-primary">Proceed to Checkout</a>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function updateCartQty(index, change) {
+            const newQty = cart[index].quantity + change;
+            if (newQty <= 0) {
+                cart.splice(index, 1);
+            } else {
+                cart[index].quantity = newQty;
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountEl = document.getElementById('cartCount');
+            if (cartCountEl) {
+                cartCountEl.textContent = total;
+            }
+        }
+
+        // Render cart on load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCart();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
