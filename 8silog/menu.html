@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu - 8Silog</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="css/styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="assets/js/layout.js" defer></script>
     <style>
         /* ====================================================
            ENHANCED CART STYLES
@@ -501,7 +502,7 @@
     </style>
 </head>
 <body>
-    <?php include 'php-include/header.php'; ?>
+    <site-header></site-header>
 
     <section class="page-header">
         <div class="container">
@@ -558,7 +559,7 @@
         </div>
     </section>
 
-    <?php include 'php-include/footer.php'; ?>
+    <site-footer></site-footer>
 
     <script>
         // ====================================================
@@ -610,7 +611,7 @@
 
             silogContainer.innerHTML = menuData.silog.map(item => `
                 <div class="menu-item" data-id="${item.id}">
-                    <img src="images/${item.image}" alt="${item.name}" onerror="this.src='images/placeholder.jpg'">
+                    <img src="images/${item.image}" alt="${item.name}" onerror="this.src='images/menu.jpg'">
                     <div class="menu-item-content">
                         <h3>${item.name}</h3>
                         <p class="description">${item.description}</p>
@@ -629,7 +630,7 @@
 
             sidesContainer.innerHTML = menuData.sides.map(item => `
                 <div class="menu-item" data-id="${item.id}">
-                    <img src="images/${item.image}" alt="${item.name}" onerror="this.src='images/placeholder.jpg'">
+                    <img src="images/${item.image}" alt="${item.name}" onerror="this.src='images/menu.jpg'">
                     <div class="menu-item-content">
                         <h3>${item.name}</h3>
                         <p class="description">${item.description}</p>
@@ -783,7 +784,7 @@
 
             cartItemsList.innerHTML = cart.map((item, index) => `
                 <div class="cart-item">
-                    <img src="images/${item.image || 'placeholder.jpg'}" alt="${item.name}">
+                    <img src="images/${item.image || 'menu.jpg'}" alt="${item.name}">
                     <div class="cart-item-info">
                         <h4>${item.name}</h4>
                         <span class="item-price">₱${item.price.toFixed(2)}</span>

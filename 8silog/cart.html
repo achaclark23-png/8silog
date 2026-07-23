@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Order - 8Silog</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="css/styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="assets/js/layout.js" defer></script>
 </head>
 <body>
-    <?php include 'php-include/header.php'; ?>
+    <site-header></site-header>
 
     <section class="page-header">
         <div class="container">
@@ -25,7 +26,7 @@
         </div>
     </section>
 
-    <?php include 'php-include/footer.php'; ?>
+    <site-footer></site-footer>
 
     <script>
         // ========== CART FUNCTIONS ==========
@@ -70,7 +71,7 @@
                     <tr>
                         <td>
                             <div class="cart-item-info">
-                                <img src="assets/images/${item.image || 'placeholder.jpg'}" alt="${item.name}" width="50" height="50">
+                                <img src="images/${item.image || 'menu.jpg'}" alt="${item.name}" width="50" height="50">
                                 <strong>${item.name}</strong>
                             </div>
                         </td>

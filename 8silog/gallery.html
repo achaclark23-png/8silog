@@ -1,4 +1,16 @@
-<?php include 'php-include/header.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - 8Silog Tuburan</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="assets/js/layout.js" defer></script>
+    <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+<site-header></site-header>
 
 <section class="page-header">
     <div class="container">
@@ -48,87 +60,36 @@
 <section class="gallery-grid-section">
     <div class="container">
         <div class="gallery-grid" id="galleryGrid">
-            <?php
-            // Sample gallery data — ilisdan ni sa database later
-            $gallery_items = [
-                [
-                    'id' => 1,
-                    'title' => 'Valentine\'s Special 2025',
-                    'category' => 'valentines',
-                    'image' => 'valentines1.jpg',
-                    'date' => 'February 14, 2025'
-                ],
-                [
-                    'id' => 2,
-                    'title' => 'Tuburan Fiesta 2025',
-                    'category' => 'fiesta',
-                    'image' => 'fiesta1.jpg',
-                    'date' => 'June 15, 2025'
-                ],
-                [
-                    'id' => 3,
-                    'title' => 'Birthday Celebration',
-                    'category' => 'birthday',
-                    'image' => 'birthday1.jpg',
-                    'date' => 'March 10, 2025'
-                ],
-                [
-                    'id' => 4,
-                    'title' => 'Couple\'s Anniversary Dinner',
-                    'category' => 'anniversary',
-                    'image' => 'anniversary1.jpg',
-                    'date' => 'April 5, 2025'
-                ],
-                [
-                    'id' => 5,
-                    'title' => 'Christmas Party 2024',
-                    'category' => 'christmas',
-                    'image' => 'christmas1.jpg',
-                    'date' => 'December 20, 2024'
-                ],
-                [
-                    'id' => 6,
-                    'title' => 'New Year Countdown',
-                    'category' => 'newyear',
-                    'image' => 'newyear1.jpg',
-                    'date' => 'January 1, 2025'
-                ],
-                [
-                    'id' => 7,
-                    'title' => 'Family Reunion',
-                    'category' => 'other',
-                    'image' => 'reunion1.jpg',
-                    'date' => 'May 20, 2025'
-                ],
-                [
-                    'id' => 8,
-                    'title' => 'Valentine\'s Dinner Date',
-                    'category' => 'valentines',
-                    'image' => 'valentines2.jpg',
-                    'date' => 'February 14, 2024'
-                ],
-                [
-                    'id' => 9,
-                    'title' => 'Fiesta Celebration',
-                    'category' => 'fiesta',
-                    'image' => 'fiesta2.jpg',
-                    'date' => 'June 20, 2024'
-                ],
-            ];
-
-            foreach($gallery_items as $item) {
-                echo "<div class='gallery-item' data-category='" . $item['category'] . "'>";
-                echo "    <div class='gallery-item-inner'>";
-                echo "        <img src='assets/images/gallery/" . $item['image'] . "' alt='" . $item['title'] . "'>";
-                echo "        <div class='gallery-overlay'>";
-                echo "            <h3>" . $item['title'] . "</h3>";
-                echo "            <p class='gallery-date'>📅 " . $item['date'] . "</p>";
-                echo "            <span class='gallery-category-badge'>" . ucfirst($item['category']) . "</span>";
-                echo "        </div>";
-                echo "    </div>";
-                echo "</div>";
-            }
-            ?>
+            <div class="gallery-item" data-category="fiesta">
+                <div class="gallery-item-inner">
+                    <img src="images/fiesta.jpg" alt="Tuburan Fiesta celebration">
+                    <div class="gallery-overlay">
+                        <h3>Tuburan Fiesta Celebration</h3>
+                        <p class="gallery-date">📅 June 13, 2026</p>
+                        <span class="gallery-category-badge">Fiesta</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="other">
+                <div class="gallery-item-inner">
+                    <img src="images/fathersday.jpg" alt="Father's Day dinner celebration">
+                    <div class="gallery-overlay">
+                        <h3>Father's Day Dinner</h3>
+                        <p class="gallery-date">📅 June 21, 2026</p>
+                        <span class="gallery-category-badge">Other Events</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="other">
+                <div class="gallery-item-inner">
+                    <img src="images/freedelivery.jpg" alt="8Silog delivery promotion">
+                    <div class="gallery-overlay">
+                        <h3>Free Delivery Promo</h3>
+                        <p class="gallery-date">📅 July 21, 2026</p>
+                        <span class="gallery-category-badge">Other Events</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -140,4 +101,6 @@
     <div id="lightboxCaption"></div>
 </div>
 
-<?php include 'php-include/footer.php'; ?>
+<site-footer></site-footer>
+</body>
+</html>
